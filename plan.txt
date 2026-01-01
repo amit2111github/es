@@ -1,0 +1,32 @@
+product : 
+id
+name
+description
+price
+qty
+created_at now()
+updated_at now()
+
+trigger => insert/update/delete => elastic update doc.
+
+apis 
+
+add product
+update product
+delete product
+
+for now in es : name , desc and _id only.
+mappings : {
+  name : {
+    type : text,
+    index : true,
+  }
+  description : {
+    type :  text,
+    index : true,
+  }
+}
+auto-suggestion : will use match_phrase_prefix (all token except last should come in order and last should be prefix)
+search from auto-suggestion : match query.
+
+and will return doc from there enrich using postgres.
